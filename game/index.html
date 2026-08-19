@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SPUD PANIC 🥔</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-wrap">
+  <div id="canvas-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="score-display">0</div>
+      <div id="best-badge">BEST <span id="best-value">0</span></div>
+    </div>
+    <div id="new-highscore-banner" class="hidden">NEW HIGH SCORE!</div>
+
+    <button id="sound-toggle" aria-label="Slå lyd til/fra">🔇</button>
+
+    <!-- Countdown -->
+    <div id="countdown-overlay" class="hidden">
+      <div id="countdown-number">3</div>
+    </div>
+
+    <!-- Start screen -->
+    <div id="start-screen" class="screen">
+      <div class="screen-inner">
+        <h1 class="title">SPUD PANIC</h1>
+        <div class="hero-emoji" id="hero-emoji">🥔</div>
+        <p class="tagline">Kan kartoflen overleve grøntafdelingen?</p>
+        <button id="play-btn" class="big-btn">SPIL</button>
+        <p class="hint">Klik / Space / ↑ for at flyve</p>
+        <p class="hint hint-mobile">Tap på skærmen for at flyve</p>
+      </div>
+    </div>
+
+    <!-- Pause screen -->
+    <div id="pause-screen" class="screen hidden">
+      <div class="screen-inner">
+        <h2 class="subtitle">PAUSE</h2>
+        <p class="hint">Tryk P for at fortsætte</p>
+        <button id="resume-btn" class="big-btn">FORTSÆT</button>
+      </div>
+    </div>
+
+    <!-- Game over screen -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="screen-inner">
+        <div class="skull">💀</div>
+        <h2 class="subtitle">GAME OVER</h2>
+        <p id="gameover-message" class="gameover-message"></p>
+        <div class="score-row">
+          <div class="score-box">
+            <span class="score-label">SCORE</span>
+            <span id="final-score" class="score-value">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">BEST</span>
+            <span id="final-best" class="score-value">0</span>
+          </div>
+        </div>
+        <div id="medal-display" class="medal-display hidden"></div>
+        <button id="retry-btn" class="big-btn">SPIL IGEN</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
